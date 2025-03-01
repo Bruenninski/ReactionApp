@@ -7,10 +7,11 @@ import 'package:reaction_pro_prototype/reaction_pro_constants.dart';
 
 class CountDown extends StatefulWidget {
   final int startSeconds;
-  final List<Widget> nextWidgets;
-  final String? subText;
 
-  const CountDown({Key? key, required this.startSeconds, required this.nextWidgets, this.subText}) : super(key: key);
+  final String? subText;
+  final VoidCallback onDone;
+
+  const CountDown({super.key, required this.startSeconds, required this.onDone, this.subText});
 
   @override
   State<StatefulWidget> createState() => _CountdownState();
@@ -34,9 +35,7 @@ class _CountdownState extends State<CountDown> with SingleTickerProviderStateMix
         else{
           // todo: call the next widget from here
           _timer?.cancel();
-          Widget nextW = widget.nextWidgets.first;
-          widget.nextWidgets.removeAt(0); 
-          Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => nextW));
+          widget.onDone();
         }
       });
     });

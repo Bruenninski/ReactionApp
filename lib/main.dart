@@ -4,6 +4,7 @@ import 'package:hive/hive.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform;
+import 'package:reaction_pro_prototype/GameFlow.dart';
 import 'package:reaction_pro_prototype/Widgets/FallingDots.dart';
 import 'package:reaction_pro_prototype/Widgets/FollowNine.dart';
 import 'package:reaction_pro_prototype/Widgets/countDown.dart';
@@ -39,7 +40,7 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: ReactionProConstants.backgroundColor),
         useMaterial3: true,
       ),
-      home: ReactionProMenu(configList: ReactionProMenuDefinitions.reactionProMainMenuEntries,),//const ReactionProMainPage(),
+      home: ReactionProMenu(configList: ReactionProMenuDefinitions.reactionProMainMenuEntries, toplayer: true,),//const ReactionProMainPage(),
     );
   }
 }
@@ -50,14 +51,16 @@ class MyApp extends StatelessWidget {
 /// The entries of the map are formed into the menu points.
 class ReactionProMenu extends StatelessWidget {
   final List<Map<String, dynamic>> configList;
+  final bool toplayer;
   
-  const ReactionProMenu({super.key, required this.configList});
+  const ReactionProMenu({super.key, required this.configList, this.toplayer=false});
   
 
   @override
   Widget build(BuildContext context) {
     List<Widget> menuEntries = [];
     _addHeaderToParam(menuEntries);
+    
 
     for (var entry in configList) {
       menuEntries.add(buildMenuItem(context: context, 
@@ -79,6 +82,7 @@ class ReactionProMenu extends StatelessWidget {
                 iconTheme: IconThemeData(color: ReactionProConstants.commandColor,),
                 centerTitle: true,
                 backgroundColor: ReactionProConstants.backgroundColor,
+                automaticallyImplyLeading: !toplayer,
               ),
       backgroundColor: ReactionProConstants.backgroundColor, // Hintergrundfarbe
       body: Center(
@@ -159,37 +163,14 @@ class ReactionProMenu extends StatelessWidget {
 
 /// This method chooses the called Widget depending on the enum it gets as parameter. It pushes the widget onto the Navigator stack, so you can go back if you want
 void widgetChooser(BuildContext context, Functionality enumVal) {
+ 
 
   switch (enumVal){
-    case Functionality.underConstruction:
-      Navigator.push(context, MaterialPageRoute(builder: (context) => Underconstruction()),);
-      break;
     case Functionality.basicMenu:
       Navigator.push(context, MaterialPageRoute(builder: (context) => ReactionProMenu(configList: ReactionProMenuDefinitions.reactionProBasicMenuEntries)));
       break;
-    case Functionality.crossingDots:
-      List<Widget> nextWidgets = List.empty(growable: true);
-      nextWidgets.add(CrossingCircles());
-      Navigator.push(context, MaterialPageRoute(builder: (context) => CountDown(startSeconds: 5, nextWidgets:  nextWidgets, subText: "Crossing Dots")),);
-      break;
-    case Functionality.racingLights:
-      List<Widget> nextWidgets = List.empty(growable: true);
-      nextWidgets.add(RacingLightScreen());
-      Navigator.push(context, MaterialPageRoute(builder: (context) => CountDown(startSeconds: 3, nextWidgets:  nextWidgets, subText: "Racing Lights")),);
-      break;
-    case Functionality.followNine:
-      List<Widget> nextWidgets = List.empty(growable: true);
-      nextWidgets.add(FollowNineScreen());
-      Navigator.push(context, MaterialPageRoute(builder: (context) => CountDown(startSeconds: 3, nextWidgets:  nextWidgets, subText: "Follow Nine")),);
-      break;
-    case Functionality.fallingDots:
-      List<Widget> nextWidgets = List.empty(growable: true);
-      nextWidgets.add(FallingDots());
-      Navigator.push(context, MaterialPageRoute(builder: (context) => CountDown(startSeconds: 3, nextWidgets:  nextWidgets, subText: "Falling Dots")),);
-      break;
-    case Functionality.hiveTest:
-      List<Widget> nextWidgets = List.empty(growable: true);
-      nextWidgets.add(Hivetestwidget());
-      Navigator.push(context, MaterialPageRoute(builder: (context) => CountDown(startSeconds: 1, nextWidgets:  nextWidgets, subText: "Hive test")),);
+    default:
+      Navigator.push(context, MaterialPageRoute(builder: (context) => Gameflow(gameMode: enumVal)),);
+      break;      
   }
 }

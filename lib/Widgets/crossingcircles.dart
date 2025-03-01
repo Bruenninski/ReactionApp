@@ -1,12 +1,15 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:reaction_pro_prototype/AbstractGameClass.dart';
 import 'package:reaction_pro_prototype/reaction_pro_constants.dart';
 
 
-class CrossingCircles extends StatefulWidget{
+class CrossingCircles extends Abstractgameclass{
   @override
   _CrossingCirclesState createState() => _CrossingCirclesState();
+
+  const CrossingCircles({super.key, required super.configData, required super.callbackWhenDone});
 }
 
 class _CrossingCirclesState extends State<CrossingCircles> with SingleTickerProviderStateMixin{
@@ -24,12 +27,21 @@ class _CrossingCirclesState extends State<CrossingCircles> with SingleTickerProv
   void initState(){
     super.initState();
 
-    _controller = AnimationController(vsync: this, duration: Duration(milliseconds: animationTime_ms));
+    _controller = AnimationController(vsync: this, duration: Duration(milliseconds: animationTime_ms))
+        ..addStatusListener((status){
+      if(AnimationStatus.completed == _controller.status){
+        Map<String, int> score = Map<String, int>();
+        score["test"] = 1;
+        widget.callbackWhenDone(score);
+      }
+      
+      });
     timer = Stopwatch();
     _animation1 = Tween<Offset>(
       begin: Offset(0,0),
       end: Offset(1,1)
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+
 
     _animation2 = Tween<Offset>(
       begin: Offset(1, 0),
@@ -56,6 +68,7 @@ class _CrossingCirclesState extends State<CrossingCircles> with SingleTickerProv
         onTapDown:(TapDownDetails details) => setState(() {
           elapsedMilliseconds = stopTimer();
           distance = tapDistance(details);
+        
         }), 
         child: AnimatedBuilder(animation: Listenable.merge([_animation1, _animation2]), builder: (context, child) {
           return CustomPaint(
