@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
+import 'package:hive_flutter/hive_flutter.dart';
 
-import 'package:reaction_pro_prototype/Widgets/crossingcircles.dart';
 import 'package:reaction_pro_prototype/reaction_pro_constants.dart';
+
 
 class CountDown extends StatefulWidget {
   final int startSeconds;
@@ -22,7 +23,7 @@ class _CountdownState extends State<CountDown> with SingleTickerProviderStateMix
   @override
   void initState() {
     super.initState();
-
+    Hive.openBox<String>('TestHiveBox');
     _remainingSeconds = widget.startSeconds;
 
     _timer = Timer.periodic(Duration(seconds: 1), (timer){

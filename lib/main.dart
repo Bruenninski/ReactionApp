@@ -1,11 +1,29 @@
 import 'package:flutter/material.dart';
+import 'dart:io';
+import 'package:hive/hive.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform;
+import 'package:reaction_pro_prototype/Widgets/FallingDots.dart';
+import 'package:reaction_pro_prototype/Widgets/FollowNine.dart';
 import 'package:reaction_pro_prototype/Widgets/countDown.dart';
+import 'package:reaction_pro_prototype/Widgets/hiveTestWidget.dart';
 import 'package:reaction_pro_prototype/Widgets/underConstruction.dart';
 import 'Widgets/crossingcircles.dart';
+import 'Widgets/RacingLight.dart';
 import 'reaction_pro_constants.dart';
 import 'reaction_pro_menu_definitions.dart';
 
-void main() {
+void main() async{
+  WidgetsFlutterBinding.ensureInitialized();
+
+  if (Platform.isAndroid || Platform.isIOS) {
+    await Hive.initFlutter();
+  } else {
+    final dir = await getApplicationSupportDirectory();
+    Hive.init(dir.path);
+  }
+
   runApp(const MyApp());
 }
 
@@ -71,9 +89,11 @@ class ReactionProMenu extends StatelessWidget {
             color: ReactionProConstants.backgroundColor, // Hintergrund des Menüs
             borderRadius: BorderRadius.circular(16),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: menuEntries,
+            child: SingleChildScrollView(
+              child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: menuEntries,
+            ),
           ),
         ),
       ),
@@ -152,5 +172,24 @@ void widgetChooser(BuildContext context, Functionality enumVal) {
       nextWidgets.add(CrossingCircles());
       Navigator.push(context, MaterialPageRoute(builder: (context) => CountDown(startSeconds: 5, nextWidgets:  nextWidgets, subText: "Crossing Dots")),);
       break;
+    case Functionality.racingLights:
+      List<Widget> nextWidgets = List.empty(growable: true);
+      nextWidgets.add(RacingLightScreen());
+      Navigator.push(context, MaterialPageRoute(builder: (context) => CountDown(startSeconds: 3, nextWidgets:  nextWidgets, subText: "Racing Lights")),);
+      break;
+    case Functionality.followNine:
+      List<Widget> nextWidgets = List.empty(growable: true);
+      nextWidgets.add(FollowNineScreen());
+      Navigator.push(context, MaterialPageRoute(builder: (context) => CountDown(startSeconds: 3, nextWidgets:  nextWidgets, subText: "Follow Nine")),);
+      break;
+    case Functionality.fallingDots:
+      List<Widget> nextWidgets = List.empty(growable: true);
+      nextWidgets.add(FallingDots());
+      Navigator.push(context, MaterialPageRoute(builder: (context) => CountDown(startSeconds: 3, nextWidgets:  nextWidgets, subText: "Falling Dots")),);
+      break;
+    case Functionality.hiveTest:
+      List<Widget> nextWidgets = List.empty(growable: true);
+      nextWidgets.add(Hivetestwidget());
+      Navigator.push(context, MaterialPageRoute(builder: (context) => CountDown(startSeconds: 1, nextWidgets:  nextWidgets, subText: "Hive test")),);
   }
 }

@@ -3,7 +3,11 @@ import 'package:flutter/material.dart';
 enum Functionality{
   underConstruction,
   basicMenu,
-  crossingDots
+  crossingDots,
+  racingLights,
+  followNine,
+  fallingDots,
+  hiveTest
 }
 
 class ReactionProMenuDefinitions {
@@ -51,13 +55,14 @@ class ReactionProMenuDefinitions {
       'title': 'CONTROLLER',
       'widgetBehind': Functionality.underConstruction
     },
+    
   ];
 
   static const List<Map<String, dynamic>> reactionProBasicMenuEntries = [
     {
       'icon': Icons.electric_bolt,
       'title': 'Racing Light',
-      'widgetBehind': Functionality.underConstruction
+      'widgetBehind': Functionality.racingLights
     },
     {
       'icon': Icons.animation_rounded,
@@ -67,12 +72,17 @@ class ReactionProMenuDefinitions {
     {
       'icon': Icons.expand_circle_down,
       'title': 'Falling Dots',
-      'widgetBehind': Functionality.underConstruction
+      'widgetBehind': Functionality.fallingDots
     },
     {
       'icon': Icons.apps,
       'title': 'Follow Nine',
-      'widgetBehind': Functionality.underConstruction
+      'widgetBehind': Functionality.followNine
+    },
+    {
+      'icon': Icons.abc,
+      'title': 'Hive Test', // Todo: remove before production
+      'widgetBehind': Functionality.hiveTest
     },
   ];
 }

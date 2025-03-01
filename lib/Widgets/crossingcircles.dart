@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:reaction_pro_prototype/reaction_pro_constants.dart';
 
@@ -15,6 +17,8 @@ class _CrossingCirclesState extends State<CrossingCircles> with SingleTickerProv
   late CirclePainter circles;
   int elapsedMilliseconds = 0;
   int animationTime_ms = 3000;
+  double distance = 0;
+  Offset? middlePosition;
 
   @override
   void initState(){
@@ -46,11 +50,12 @@ class _CrossingCirclesState extends State<CrossingCircles> with SingleTickerProv
 
     return Scaffold(
       appBar: AppBar(
-        title: Text("moving circles: ${elapsedMilliseconds}"),
+        title: Text("moving circles: ${elapsedMilliseconds} distance: ${distance}"),
       ),
       body: GestureDetector(
-        onTap:() => setState(() {
+        onTapDown:(TapDownDetails details) => setState(() {
           elapsedMilliseconds = stopTimer();
+          distance = tapDistance(details);
         }), 
         child: AnimatedBuilder(animation: Listenable.merge([_animation1, _animation2]), builder: (context, child) {
           return CustomPaint(
@@ -70,14 +75,23 @@ class _CrossingCirclesState extends State<CrossingCircles> with SingleTickerProv
     
   }
 
-  void startTimer() {
+  void startTimer(Offset position) {
     timer.reset();
     timer.start();
+    middlePosition = position;
   }
 
   int stopTimer(){
     timer.stop();
     return timer.elapsedMilliseconds;
+  }
+
+  double tapDistance(TapDownDetails details){
+    Offset off = middlePosition ?? Offset(0, 0);
+    double x = (details.localPosition.dx - off.dx).abs();
+    double y = (details.localPosition.dy - off.dy).abs();
+
+    return sqrt(x*x + y*y);
   }
 }
 
@@ -86,7 +100,7 @@ class _CrossingCirclesState extends State<CrossingCircles> with SingleTickerProv
 class CirclePainter extends CustomPainter {
   final Offset position1;
   final Offset position2;
-  final void Function()? onCirclesIntersect;
+  final void Function(Offset position)? onCirclesIntersect;
 
   CirclePainter(this.position1, this.position2, this.onCirclesIntersect);
 
@@ -99,13 +113,13 @@ class CirclePainter extends CustomPainter {
       ..color = ReactionProConstants.commandColor
       ..style = PaintingStyle.fill;
 
-    canvas.drawCircle(circlePosition1, 20, paint);
-    canvas.drawCircle(circlePosition2, 20, paint);
+    canvas.drawCircle(circlePosition1, ReactionProConstants.standardDotSize, paint);
+    canvas.drawCircle(circlePosition2, ReactionProConstants.standardDotSize, paint);
     
 
     if( (circlePosition2.dx - circlePosition1.dx).abs() < 0.0001){
       if (onCirclesIntersect != null){
-        onCirclesIntersect!();
+        onCirclesIntersect!(circlePosition1);
       } 
     }
   }
