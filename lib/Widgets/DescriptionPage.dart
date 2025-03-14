@@ -18,38 +18,49 @@ class DescriptionPage extends StatelessWidget {
       backgroundColor: const Color(0xFF2F2F2F),
       appBar: AppBar(
         title: Text(
-          'Reaction Pro\n $gameName',
-          style: TextStyle(
-            color: Colors.orange,
-            fontSize: 24,
-          ),
+          'Reaction Pro\n$gameName',
+          style: TextStyle(color: Colors.orange, fontSize: 24),
         ),
         centerTitle: true,
         backgroundColor: const Color(0xFF2F2F2F),
         elevation: 0,
       ),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              // Beschreibungstext
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Text(
-                    description,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
+        child: Column(
+          children: [
+            // 1) Der mittige Bereich für den Beschreibungstext
+            Expanded(
+              child: SingleChildScrollView(
+                // Dieser ConstrainedBox-Trick sorgt dafür,
+                // dass der Text bei wenig Inhalt in der Mitte "hängen" bleibt
+                // und bei viel Inhalt scrollbar ist.
+                child: ConstrainedBox(
+                  // Wir ziehen etwas Platz für den Button ab (z.B. 100 px),
+                  // damit er unten sichtbar bleibt.
+                  constraints: BoxConstraints(
+                    minHeight: MediaQuery.of(context).size.height - 100,
+                  ),
+                  child: Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: Text(
+                        description,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 16,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
                     ),
                   ),
                 ),
               ),
+            ),
 
-              const SizedBox(height: 16),
-
-              // OK-Button
-              ElevatedButton(
+            // 2) OK-Button am unteren Rand
+            Padding(
+              padding: const EdgeInsets.only(bottom: 16),
+              child: ElevatedButton(
                 onPressed: onOk,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.orange,
@@ -62,8 +73,8 @@ class DescriptionPage extends StatelessWidget {
                   style: TextStyle(fontSize: 18),
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
