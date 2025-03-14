@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:reaction_pro_prototype/GameBuilder.dart';
 import 'package:reaction_pro_prototype/Widgets/FallingDots.dart';
+import 'package:reaction_pro_prototype/Widgets/SettingsPage.dart';
+import 'package:reaction_pro_prototype/Widgets/StatsPage.dart';
 import 'package:reaction_pro_prototype/Widgets/countDown.dart';
 import 'package:reaction_pro_prototype/Widgets/underConstruction.dart';
 
@@ -32,6 +34,7 @@ class Gameflow extends StatefulWidget{
 class _GameFlowState extends State<Gameflow> {
   GameStep _currentStep = GameStep.settings;
   Map<String, int> configuration= Map();
+  Map<String, int>? score;
 
   void nextStep(){
     setState(() {
@@ -40,7 +43,12 @@ class _GameFlowState extends State<Gameflow> {
   }
 
   void getScore(Map<String, int> score){
-    // todo: work with the score
+    this.score = score;
+    nextStep();
+  }
+
+  void getSettings(Map<String, int> settings){
+    this.configuration = settings;
     nextStep();
   }
 
@@ -52,10 +60,7 @@ class _GameFlowState extends State<Gameflow> {
   Widget build(BuildContext context) {
     
     if (_currentStep == GameStep.settings){
-      if (widget.settings != null){
-        return widget.settings as Widget;
-      }
-      incrementStep();
+      return SettingsPage(gameName: Gamebuilder.gameName(widget.gameMode), hiveBoxName: Gamebuilder.gameName(widget.gameMode), settingMap: Gamebuilder.getDefaultSettings(widget.gameMode), settingsCallback: getSettings);
     }
     if (_currentStep == GameStep.countdown)
     {
@@ -66,10 +71,10 @@ class _GameFlowState extends State<Gameflow> {
       return Gamebuilder.buildGame(widget.gameMode, configuration, getScore);
     }
     if(_currentStep == GameStep.save) {
-      if(widget.save != null){
-        return widget.save as Widget;
-      }
-      incrementStep();
+      
+      return StatsPage(scores: score as Map<String, int>, onDone: nextStep, gameName: Gamebuilder.gameName(widget.gameMode),);
+      
+      //incrementStep();
     }
     if (_currentStep == GameStep.webrequest){
       if(widget.webrequest != null){
