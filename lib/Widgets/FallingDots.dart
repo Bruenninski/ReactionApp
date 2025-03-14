@@ -1,9 +1,10 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:reaction_pro_prototype/AbstractGameClass.dart';
 
-class FallingDots extends StatefulWidget {
-  const FallingDots({Key? key}) : super(key: key);
+class FallingDots extends Abstractgameclass {
+  const FallingDots({Key? key, required super.configData, required super.callbackWhenDone}) : super(key: key);
 
   @override
   State<FallingDots> createState() => _FallingDotsState();
@@ -31,6 +32,17 @@ class _FallingDotsState extends State<FallingDots>
       duration: const Duration(seconds: runtime), // Lange Dauer, wir steuern manuell
     )..addListener(_updateCircles); // Bei jedem Frame => _updateCircles()
     _controller.forward();
+
+    _controller.addStatusListener((status){
+      if(AnimationStatus.completed == _controller.status){
+        Map<String, int> score = Map<String, int>();
+        score["fallen"] = fallen;
+        score["catched"] = catched;
+        score["taps"] = taps;
+        widget.callbackWhenDone(score);
+      }
+      
+      });
 
     // 2. Alle x Millisekunden einen neuen Kreis spawnen
     _spawnTimer = Timer.periodic(const Duration(milliseconds: 800), (timer) {

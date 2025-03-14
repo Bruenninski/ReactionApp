@@ -15,11 +15,11 @@ class Gamebuilder {
       case Functionality.crossingDots:
         return CrossingCircles(configData: configData, callbackWhenDone: callbackWhenDone);
       case Functionality.fallingDots:
-        return FallingDots();
+        return FallingDots(configData: configData, callbackWhenDone: callbackWhenDone);
       case Functionality.followNine:
-        return FollowNineScreen();
+        return FollowNineScreen(configData: configData, callbackWhenDone: callbackWhenDone);
       case Functionality.racingLights:
-        return RacingLightScreen();
+        return RacingLightScreen(configData: configData, callbackWhenDone: callbackWhenDone);
       
 
     default:

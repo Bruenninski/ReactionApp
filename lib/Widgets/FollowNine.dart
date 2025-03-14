@@ -1,9 +1,10 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:reaction_pro_prototype/AbstractGameClass.dart';
 import 'package:reaction_pro_prototype/reaction_pro_constants.dart';
 
-class FollowNineScreen extends StatefulWidget {
-  const FollowNineScreen({Key? key}) : super(key: key);
+class FollowNineScreen extends Abstractgameclass {
+  const FollowNineScreen({Key? key, required super.configData, required super.callbackWhenDone}) : super(key: key);
 
   @override
   State<FollowNineScreen> createState() => _FollowNineScreenState();
@@ -40,6 +41,9 @@ class _FollowNineScreenState extends State<FollowNineScreen> {
       } else {
         // Falscher Punkt => Score reset
         _inGame = false;
+        Map<String, int> score = Map();
+        score["amount"] = _score;
+        widget.callbackWhenDone(score);
       }
     });
   }

@@ -1,8 +1,9 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:reaction_pro_prototype/AbstractGameClass.dart';
 
-class RacingLightScreen extends StatefulWidget {
-  const RacingLightScreen({Key? key}) : super(key: key);
+class RacingLightScreen extends Abstractgameclass {
+  const RacingLightScreen({Key? key, required super.configData, required super.callbackWhenDone}) : super(key: key);
 
   @override
   State<RacingLightScreen> createState() => _RacingLightScreenState();
@@ -67,6 +68,9 @@ class _RacingLightScreenState extends State<RacingLightScreen> {
       final diff = now.difference(_allLitTime!).inMilliseconds;
       setState(() {
         _reactionTimeMs = diff;
+        Map<String, int> score = Map();
+        score["reaction time"] = _reactionTimeMs as int;
+        widget.callbackWhenDone(score);
       });
 
       // Kleines Reset der Kreise (alle wieder dunkel)

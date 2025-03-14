@@ -31,7 +31,7 @@ class _CrossingCirclesState extends State<CrossingCircles> with SingleTickerProv
         ..addStatusListener((status){
       if(AnimationStatus.completed == _controller.status){
         Map<String, int> score = Map<String, int>();
-        score["test"] = 1;
+        score["test"] = 1; // todo: just a testscore, delete when real score is there
         widget.callbackWhenDone(score);
       }
       
