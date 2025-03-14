@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:reaction_pro_prototype/GameBuilder.dart';
+import 'package:reaction_pro_prototype/Widgets/DescriptionPage.dart';
 import 'package:reaction_pro_prototype/Widgets/FallingDots.dart';
 import 'package:reaction_pro_prototype/Widgets/SettingsPage.dart';
 import 'package:reaction_pro_prototype/Widgets/StatsPage.dart';
@@ -9,10 +10,11 @@ import 'package:reaction_pro_prototype/Widgets/underConstruction.dart';
 import 'package:reaction_pro_prototype/main.dart';
 import 'reaction_pro_menu_definitions.dart';
 
-enum GameStep { settings, countdown, game, save, webrequest, done }
+enum GameStep {description, settings, countdown, game, save, webrequest, done }
 
 class Gameflow extends StatefulWidget{
   // TODO: The Settings page will need a maybe string, that it can choose from a config, what is need for values list of (name, min, max) and maybe load a default and returns a dictionary with that settings
+  final Widget? description;
   final Widget? settings;
   final Widget? countdown;
   // todo: the game needs as input the dictionary from the settings. returns a dict with values to save and to send
@@ -26,13 +28,13 @@ class Gameflow extends StatefulWidget{
 
   final String? subText;
 
-  const Gameflow({this.settings, this.countdown, this.game, this.save, this.webrequest, this.subText, required this.gameMode});
+  const Gameflow({this.description, this.settings, this.countdown, this.game, this.save, this.webrequest, this.subText, required this.gameMode});
   @override
   _GameFlowState createState() => _GameFlowState();
 }
 
 class _GameFlowState extends State<Gameflow> {
-  GameStep _currentStep = GameStep.settings;
+  GameStep _currentStep = GameStep.description;
   Map<String, int> configuration= Map();
   Map<String, int>? score;
 
@@ -58,6 +60,10 @@ class _GameFlowState extends State<Gameflow> {
 
   @override
   Widget build(BuildContext context) {
+
+    if(_currentStep == GameStep.description){
+      return DescriptionPage(gameName: Gamebuilder.gameName(widget.gameMode), description: Gamebuilder.getDescription(widget.gameMode), onOk: nextStep);
+    }
     
     if (_currentStep == GameStep.settings){
       return SettingsPage(gameName: Gamebuilder.gameName(widget.gameMode), hiveBoxName: Gamebuilder.gameName(widget.gameMode), settingMap: Gamebuilder.getDefaultSettings(widget.gameMode), settingsCallback: getSettings);

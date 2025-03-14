@@ -71,4 +71,20 @@ class Gamebuilder {
     }
   }
 
+  static String getDescription(Functionality gameMode){
+    switch(gameMode){
+      case Functionality.crossingDots:
+        return "There are two dots. They will cross at some point in time. Tap at the point, where they meet as soon, as they meet and be as fast as possible";
+      case Functionality.fallingDots:
+        return "There are tons of dots, falling from the top of the screen. Try to hit them as good as possible to pop them.";
+      case Functionality.followNine:
+        return "There is a 3x3 field. One of the fields is filled. Tap on the filled field. Now a new field is filled. Hit the fields until the time is running out ang get as much as possible. When you hit a wrong field, the game ends early.";
+      case Functionality.racingLights:
+      return "The racing light will lit, one point after the other. When it turns off again, press the button as fast as possible.";
+
+      default:
+        return "You got the default text";
+    }
+  }
+
 }
