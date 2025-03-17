@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:reaction_pro_prototype/reaction_pro_constants.dart';
 
 class DescriptionPage extends StatelessWidget {
   final String gameName;
@@ -15,14 +16,14 @@ class DescriptionPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF2F2F2F),
+      backgroundColor: ReactionProConstants.backgroundColor,
       appBar: AppBar(
         title: Text(
           'Reaction Pro\n$gameName',
-          style: TextStyle(color: Colors.orange, fontSize: 24),
+          style: TextStyle(color: ReactionProConstants.commandColor, fontSize: 24),
         ),
         centerTitle: true,
-        backgroundColor: const Color(0xFF2F2F2F),
+        backgroundColor: ReactionProConstants.backgroundColor,
         elevation: 0,
       ),
       body: SafeArea(
@@ -46,7 +47,7 @@ class DescriptionPage extends StatelessWidget {
                       child: Text(
                         description,
                         style: const TextStyle(
-                          color: Colors.white,
+                          color: ReactionProConstants.whitishTextColor,
                           fontSize: 16,
                         ),
                         textAlign: TextAlign.center,
@@ -63,8 +64,8 @@ class DescriptionPage extends StatelessWidget {
               child: ElevatedButton(
                 onPressed: onOk,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.orange,
-                  foregroundColor: Colors.black,
+                  backgroundColor: ReactionProConstants.commandColor,
+                  foregroundColor: ReactionProConstants.backgroundColor,
                   padding: const EdgeInsets.symmetric(
                       horizontal: 32, vertical: 16),
                 ),

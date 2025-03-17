@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:reaction_pro_prototype/AbstractGameClass.dart';
+import 'package:reaction_pro_prototype/reaction_pro_constants.dart';
 
 class FallingDots extends Abstractgameclass {
   const FallingDots({Key? key, required super.configData, required super.callbackWhenDone}) : super(key: key);
@@ -111,7 +112,7 @@ class _FallingDotsState extends State<FallingDots>
       appBar: AppBar(
         title: Text("falling dots fallen:${fallen} catched: ${catched} accuracy:${catched/taps.toDouble()}"),
       ),
-      backgroundColor: const Color(0xFF2F2F2F),
+      backgroundColor: ReactionProConstants.backgroundColor,
       body: GestureDetector(
         onTapDown: (details) => _handleTapDown(details),
         child: CustomPaint(

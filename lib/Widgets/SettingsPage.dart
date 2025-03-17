@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
 import 'package:reaction_pro_prototype/SettingsRange.dart';
+import 'package:reaction_pro_prototype/reaction_pro_constants.dart';
 
 
 
@@ -72,19 +73,19 @@ class _SettingsPageState extends State<SettingsPage> {
     // Falls die Box oder die Werte noch nicht geladen sind -> Ladezustand
     if (_box == null || _currentValues == null) {
       return Scaffold(
-        backgroundColor: const Color(0xFF2F2F2F),
+        backgroundColor: ReactionProConstants.backgroundColor,
         body: const Center(child: CircularProgressIndicator()),
       );
     }
 
     // Ansonsten: Normales UI
     return Scaffold(
-      backgroundColor: const Color(0xFF2F2F2F),
+      backgroundColor: ReactionProConstants.backgroundColor,
       appBar: AppBar(
         title: const Text('Reaction Pro\nEinstellungen',
-            style: TextStyle(color: Colors.orange, fontSize: 24)),
+            style: TextStyle(color: ReactionProConstants.commandColor, fontSize: 24)),
         centerTitle: true,
-        backgroundColor: const Color(0xFF2F2F2F),
+        backgroundColor: ReactionProConstants.backgroundColor,
         elevation: 0,
       ),
       body: SafeArea(
@@ -97,7 +98,7 @@ class _SettingsPageState extends State<SettingsPage> {
               Text(
                 widget.gameName,
                 style: TextStyle(
-                  color: Colors.white,
+                  color: ReactionProConstants.whitishTextColor,
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
                 ),
@@ -110,14 +111,14 @@ class _SettingsPageState extends State<SettingsPage> {
                 height: 60,
                 decoration: const BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Colors.orange,
+                  color: ReactionProConstants.commandColor,
                 ),
                 child: const Center(
                   child: Text(
                     'Ai\nTrainer',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      color: Colors.black,
+                      color: ReactionProConstants.darkGrey,
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
                     ),
@@ -142,8 +143,8 @@ class _SettingsPageState extends State<SettingsPage> {
               ElevatedButton(
                 onPressed: _onOkPressed,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.orange,
-                  foregroundColor: Colors.black,
+                  backgroundColor: ReactionProConstants.commandColor,
+                  foregroundColor: ReactionProConstants.backgroundColor,
                   padding:
                       const EdgeInsets.symmetric(horizontal: 40, vertical: 16),
                 ),
@@ -165,15 +166,15 @@ class _SettingsPageState extends State<SettingsPage> {
         children: [
           Text(
             '$key: $value',
-            style: const TextStyle(color: Colors.white),
+            style: const TextStyle(color: ReactionProConstants.whitishTextColor),
           ),
           Slider(
             value: value.toDouble(),
             min: range.min.toDouble(),
             max: range.max.toDouble(),
             divisions: range.max - range.min,
-            activeColor: Colors.orange,
-            inactiveColor: Colors.white,
+            activeColor: ReactionProConstants.commandColor,
+            inactiveColor: ReactionProConstants.whitishTextColor,
             label: '$value',
             onChanged: (double newVal) {
               setState(() {
@@ -181,7 +182,7 @@ class _SettingsPageState extends State<SettingsPage> {
               });
             },
           ),
-          Container(height: 1, color: Colors.white),
+          Container(height: 1, color: ReactionProConstants.whitishTextColor),
         ],
       ),
     );

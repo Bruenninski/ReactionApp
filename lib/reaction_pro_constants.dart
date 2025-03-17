@@ -9,6 +9,7 @@ class ReactionProConstants{
   static const Color commandColor = orange;
   static const Color listItemBackGroundColor = darkGrey;
   static const Color whitishTextColor = Colors.white;
+  static const Color silver = Colors.grey;
 
   static const double standardDotSize = 20;
 }

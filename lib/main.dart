@@ -3,15 +3,7 @@ import 'dart:io';
 import 'package:hive/hive.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform;
 import 'package:reaction_pro_prototype/GameFlow.dart';
-import 'package:reaction_pro_prototype/Widgets/FallingDots.dart';
-import 'package:reaction_pro_prototype/Widgets/FollowNine.dart';
-import 'package:reaction_pro_prototype/Widgets/countDown.dart';
-import 'package:reaction_pro_prototype/Widgets/hiveTestWidget.dart';
-import 'package:reaction_pro_prototype/Widgets/underConstruction.dart';
-import 'Widgets/crossingcircles.dart';
-import 'Widgets/RacingLight.dart';
 import 'reaction_pro_constants.dart';
 import 'reaction_pro_menu_definitions.dart';
 
@@ -136,7 +128,7 @@ class ReactionProMenu extends StatelessWidget {
                   Text(
                     title,
                     style: TextStyle(
-                      color: Colors.white,
+                      color: ReactionProConstants.whitishTextColor,
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                     ),
@@ -145,14 +137,14 @@ class ReactionProMenu extends StatelessWidget {
                     Text(
                       subtitle,
                       style: TextStyle(
-                        color: Colors.grey[400],
+                        color: ReactionProConstants.silver,
                         fontSize: 12,
                       ),
                     ),
                 ],
               ),
               SizedBox(width: 16),
-              Icon(icon, color: Colors.orange, size: 24),
+              Icon(icon, color: ReactionProConstants.commandColor, size: 24),
             ],
           ),
         ),

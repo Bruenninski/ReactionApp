@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:reaction_pro_prototype/AbstractGameClass.dart';
+import 'package:reaction_pro_prototype/reaction_pro_constants.dart';
 
 class RacingLightScreen extends Abstractgameclass {
   const RacingLightScreen({Key? key, required super.configData, required super.callbackWhenDone}) : super(key: key);
@@ -88,7 +89,7 @@ class _RacingLightScreenState extends State<RacingLightScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text("racing lights circles: ${_reactionTimeMs ?? 0} ")),
-      backgroundColor: const Color(0xFF2F2F2F),
+      backgroundColor: ReactionProConstants.backgroundColor,
       body: SafeArea(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -104,7 +105,7 @@ class _RacingLightScreenState extends State<RacingLightScreen> {
                   height: 30,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: isLit ? Colors.white : Colors.grey[700],
+                    color: isLit ? ReactionProConstants.whitishTextColor : ReactionProConstants.silver,
                   ),
                 );
               }),
@@ -119,9 +120,9 @@ class _RacingLightScreenState extends State<RacingLightScreen> {
                 height: 80,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Colors.orange,
+                  color: ReactionProConstants.commandColor,
                   border: Border.all(
-                    color: Colors.grey, 
+                    color: ReactionProConstants.silver, 
                     width: 4,
                   ),
                 ),
@@ -129,7 +130,7 @@ class _RacingLightScreenState extends State<RacingLightScreen> {
                 child: const Text(
                   'Tap',
                   style: TextStyle(
-                    color: Colors.black, 
+                    color: ReactionProConstants.backgroundColor, 
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
@@ -143,7 +144,7 @@ class _RacingLightScreenState extends State<RacingLightScreen> {
               Text(
                 'Reaktionszeit: $_reactionTimeMs ms',
                 style: const TextStyle(
-                  color: Colors.white,
+                  color: ReactionProConstants.whitishTextColor,
                   fontSize: 18,
                 ),
               ),

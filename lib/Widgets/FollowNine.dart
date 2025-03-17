@@ -52,13 +52,13 @@ class _FollowNineScreenState extends State<FollowNineScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('Follow Nine Score: ${_score}' + (_inGame ? "" : " game over")),),
-      backgroundColor: const Color(0xFF2F2F2F),
+      backgroundColor: ReactionProConstants.backgroundColor,
       body: SafeArea(
         child: Center(
           child: AspectRatio(
             aspectRatio: 0.8, //1.6, // Breitbild-Layout; für Hochkant könnte man 0.8 wählen
             child: Container(
-              color: const Color(0xFF2F2F2F),
+              color: ReactionProConstants.backgroundColor,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -101,7 +101,7 @@ class _FollowNineScreenState extends State<FollowNineScreen> {
               shape: BoxShape.circle,
               color: isActive ? ReactionProConstants.commandColor : ReactionProConstants.darkGrey, // orange for active tile
               border: Border.all(
-                color: Colors.grey,
+                color: ReactionProConstants.silver,
                 width: 3,
               ),
             ),

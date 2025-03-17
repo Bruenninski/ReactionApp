@@ -83,7 +83,7 @@ class _CountdownState extends State<CountDown> with SingleTickerProviderStateMix
                 width: 80,
                 height: 80,
                 decoration: const BoxDecoration(
-                  color: Colors.grey, // Äußerer Ring
+                  color: ReactionProConstants.silver, // Äußerer Ring
                   shape: BoxShape.circle,
                 ),
                 child: Center(
@@ -91,7 +91,7 @@ class _CountdownState extends State<CountDown> with SingleTickerProviderStateMix
                     width: 70,
                     height: 70,
                     decoration: const BoxDecoration(
-                      color: Colors.black, // Mittlerer Ring
+                      color: ReactionProConstants.darkGrey, // Mittlerer Ring
                       shape: BoxShape.circle,
                     ),
                     child: Center(
@@ -106,7 +106,7 @@ class _CountdownState extends State<CountDown> with SingleTickerProviderStateMix
                           child: Text(
                             _remainingSeconds.toString(),
                             style: TextStyle(
-                              color: Colors.black,
+                              color: ReactionProConstants.darkGrey,
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
                             ),

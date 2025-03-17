@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:reaction_pro_prototype/reaction_pro_constants.dart';
 
 class StatsPage extends StatelessWidget {
   final Map<String, int> scores;
@@ -15,11 +16,11 @@ class StatsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF2F2F2F), // dunkler Hintergrund
+      backgroundColor: ReactionProConstants.backgroundColor, // dunkler Hintergrund
       appBar: AppBar(
         title: const Text('Reaction Pro\nStatistik',
-            style: TextStyle(color: Colors.orange, fontSize: 24)),
-        backgroundColor: const Color(0xFF2F2F2F),
+            style: TextStyle(color: ReactionProConstants.commandColor, fontSize: 24)),
+        backgroundColor: ReactionProConstants.backgroundColor,
         centerTitle: true,
         elevation: 0,
       ),
@@ -32,7 +33,7 @@ class StatsPage extends StatelessWidget {
               Text(
                 gameName,
                 style: TextStyle(
-                  color: Colors.white,
+                  color: ReactionProConstants.whitishTextColor,
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
                 ),
@@ -60,13 +61,13 @@ class StatsPage extends StatelessWidget {
               ElevatedButton(
                 onPressed: onDone,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.orange,
+                  backgroundColor: ReactionProConstants.commandColor,
                   padding: const EdgeInsets.symmetric(
                       horizontal: 32, vertical: 16),
                 ),
                 child: const Text(
                   'Back to Menu',
-                  style: TextStyle(color: Colors.black, fontSize: 18),
+                  style: TextStyle(color: ReactionProConstants.backgroundColor, fontSize: 18),
                 ),
               ),
             ],
@@ -90,7 +91,7 @@ class StatsPage extends StatelessWidget {
           // Zeile: "Label: 123ms"
           Text(
             '$label: ${value}',
-            style: const TextStyle(color: Colors.white, fontSize: 16),
+            style: const TextStyle(color: ReactionProConstants.whitishTextColor, fontSize: 16),
           ),
           const SizedBox(height: 6),
           // Fortschrittsanzeige
@@ -98,8 +99,8 @@ class StatsPage extends StatelessWidget {
             borderRadius: BorderRadius.circular(6),
             child: LinearProgressIndicator(
               value: progress,
-              color: Colors.orange,
-              backgroundColor: Colors.white,
+              color: ReactionProConstants.commandColor,
+              backgroundColor: ReactionProConstants.whitishTextColor,
               minHeight: 10,
             ),
           ),
