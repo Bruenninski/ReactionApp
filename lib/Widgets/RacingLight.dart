@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ffi';
 import 'package:flutter/material.dart';
 import 'package:reaction_pro_prototype/AbstractGameClass.dart';
 import 'package:reaction_pro_prototype/reaction_pro_constants.dart';
@@ -23,9 +24,17 @@ class _RacingLightScreenState extends State<RacingLightScreen> {
   // Timer-Referenz für das sukzessive Ändern der Kreisfarben
   Timer? _sequenceTimer;
 
+  int runAmount = 1;
+  int runs = 0;
+  List<int> scoreList = [];
+  Map<String, int> score = Map();
+
   @override
   void initState() {
     super.initState();
+
+    runAmount = widget.configData["runs"] as int;
+
     _startSequence();
   }
 
@@ -69,9 +78,24 @@ class _RacingLightScreenState extends State<RacingLightScreen> {
       final diff = now.difference(_allLitTime!).inMilliseconds;
       setState(() {
         _reactionTimeMs = diff;
-        Map<String, int> score = Map();
-        score["reaction time"] = _reactionTimeMs as int;
-        widget.callbackWhenDone(score);
+        
+        score["reaction time run $runs" ] = _reactionTimeMs as int;
+        scoreList.add(_reactionTimeMs as int);
+        runs++;
+
+        if(runs == runAmount){
+          int sum = 0;
+          for(var elem in scoreList)
+          {
+            sum += elem;
+          }
+          score["average reaction time ms"] = sum~/runs; // integer division otherwise it would be casted to double
+          widget.callbackWhenDone(score);
+        }
+        else{
+          _startSequence();
+        }
+        
       });
 
       // Kleines Reset der Kreise (alle wieder dunkel)
@@ -105,7 +129,7 @@ class _RacingLightScreenState extends State<RacingLightScreen> {
                   height: 30,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: isLit ? ReactionProConstants.whitishTextColor : ReactionProConstants.silver,
+                    color: isLit ? ( (runs%2==0) ? ReactionProConstants.whitishTextColor : ReactionProConstants.green) : ReactionProConstants.silver,
                   ),
                 );
               }),

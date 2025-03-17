@@ -22,15 +22,20 @@ class _FallingDotsState extends State<FallingDots>
 
   late AnimationController _controller;
   Timer? _spawnTimer;
-  static const int runtime = 120;
+  int runtime = 120;
+  double avgDotSize = 30.0;
 
   @override
   void initState() {
+
+    runtime = widget.configData["playtime in seconds"] as int;
+    avgDotSize = (widget.configData["average dot size"] as int).toDouble();
+
     super.initState();
     // 1. AnimationController für flüssige Updates (60 FPS)
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: runtime), // Lange Dauer, wir steuern manuell
+      duration: Duration(seconds: runtime), // Lange Dauer, wir steuern manuell
     )..addListener(_updateCircles); // Bei jedem Frame => _updateCircles()
     _controller.forward();
 
@@ -60,7 +65,7 @@ class _FallingDotsState extends State<FallingDots>
   }
 
   void _spawnCircle() {
-    final radius = 20.0 + _random.nextDouble() * 20.0; // 20..40
+    final radius = avgDotSize + _random.nextDouble() * 20.0; // 20..40
     final newCircle = FallingCircle(
       x: 0, // Füllwert; ermitteln wir erst nach Layout
       y: -radius, // Start außerhalb des Bildschirms

@@ -22,10 +22,13 @@ class _CrossingCirclesState extends State<CrossingCircles> with SingleTickerProv
   int animationTime_ms = 3000;
   double distance = 0;
   Offset? middlePosition;
+  double dotsize = ReactionProConstants.standardDotSize;
 
   @override
   void initState(){
     super.initState();
+
+    dotsize = (widget.configData["Dot size"] as int).toDouble();
 
     _controller = AnimationController(vsync: this, duration: Duration(milliseconds: animationTime_ms))
         ..addStatusListener((status){
@@ -72,7 +75,7 @@ class _CrossingCirclesState extends State<CrossingCircles> with SingleTickerProv
         }), 
         child: AnimatedBuilder(animation: Listenable.merge([_animation1, _animation2]), builder: (context, child) {
           return CustomPaint(
-            foregroundPainter: CirclePainter(_animation1.value, _animation2.value, startTimer),
+            foregroundPainter: CirclePainter(_animation1.value, _animation2.value, startTimer, dotsize),
             child: Container(
               color: ReactionProConstants.backgroundColor,
             ),
@@ -114,8 +117,9 @@ class CirclePainter extends CustomPainter {
   final Offset position1;
   final Offset position2;
   final void Function(Offset position)? onCirclesIntersect;
+  final double dotsize;
 
-  CirclePainter(this.position1, this.position2, this.onCirclesIntersect);
+  CirclePainter(this.position1, this.position2, this.onCirclesIntersect, [double? dotsize]) : dotsize = dotsize ?? ReactionProConstants.standardDotSize;
 
   @override
   void paint(Canvas canvas, Size size){
@@ -126,8 +130,8 @@ class CirclePainter extends CustomPainter {
       ..color = ReactionProConstants.commandColor
       ..style = PaintingStyle.fill;
 
-    canvas.drawCircle(circlePosition1, ReactionProConstants.standardDotSize, paint);
-    canvas.drawCircle(circlePosition2, ReactionProConstants.standardDotSize, paint);
+    canvas.drawCircle(circlePosition1, dotsize, paint);
+    canvas.drawCircle(circlePosition2, dotsize, paint);
     
 
     if( (circlePosition2.dx - circlePosition1.dx).abs() < 0.0001){

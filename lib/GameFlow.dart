@@ -1,11 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:reaction_pro_prototype/GameBuilder.dart';
 import 'package:reaction_pro_prototype/Widgets/DescriptionPage.dart';
-import 'package:reaction_pro_prototype/Widgets/FallingDots.dart';
 import 'package:reaction_pro_prototype/Widgets/SettingsPage.dart';
 import 'package:reaction_pro_prototype/Widgets/StatsPage.dart';
 import 'package:reaction_pro_prototype/Widgets/countDown.dart';
-import 'package:reaction_pro_prototype/Widgets/underConstruction.dart';
 
 import 'package:reaction_pro_prototype/main.dart';
 import 'reaction_pro_menu_definitions.dart';

@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:reaction_pro_prototype/AbstractGameClass.dart';
 import 'package:reaction_pro_prototype/reaction_pro_constants.dart';
@@ -16,6 +17,8 @@ class _FollowNineScreenState extends State<FollowNineScreen> {
   static const int SIZE = 9;
   int _activeIndex = 0;
   bool _inGame = true;
+  int duration = 90;
+  Timer? _timer;
 
   // Punkte- oder Trefferzähler
   int _score = 0;
@@ -25,7 +28,16 @@ class _FollowNineScreenState extends State<FollowNineScreen> {
   @override
   void initState() {
     super.initState();
+
+    duration = widget.configData["playtime"] as int;
+    _timer = Timer(Duration(seconds: duration), gameEnd);
     _activeIndex = _random.nextInt(SIZE); // irgendeiner von 0..8
+  }
+
+  void gameEnd(){
+    Map<String, int> score = Map();
+        score["amount"] = _score;
+        widget.callbackWhenDone(score);
   }
 
   void _handleTap(int index) {
@@ -37,13 +49,15 @@ class _FollowNineScreenState extends State<FollowNineScreen> {
         // Richtiger Punkt => Score ++
         _score++;
         // Markiere neuen Zufalls-Punkt
-        _activeIndex = _random.nextInt(SIZE);
+        var oldIndex = _activeIndex;
+        while (oldIndex == _activeIndex){
+          _activeIndex = _random.nextInt(SIZE);
+        }
+       
       } else {
         // Falscher Punkt => Score reset
         _inGame = false;
-        Map<String, int> score = Map();
-        score["amount"] = _score;
-        widget.callbackWhenDone(score);
+        gameEnd();
       }
     });
   }

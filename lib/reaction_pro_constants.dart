@@ -10,6 +10,7 @@ class ReactionProConstants{
   static const Color listItemBackGroundColor = darkGrey;
   static const Color whitishTextColor = Colors.white;
   static const Color silver = Colors.grey;
+  static const Color green = Colors.green;
 
   static const double standardDotSize = 20;
 }
