@@ -13,22 +13,13 @@ import 'reaction_pro_menu_definitions.dart';
 enum GameStep {description, settings, countdown, game, save, webrequest, done }
 
 class Gameflow extends StatefulWidget{
-  // TODO: The Settings page will need a maybe string, that it can choose from a config, what is need for values list of (name, min, max) and maybe load a default and returns a dictionary with that settings
-  final Widget? description;
-  final Widget? settings;
-  final Widget? countdown;
-  // todo: the game needs as input the dictionary from the settings. returns a dict with values to save and to send
-  final Widget? game;
-  // todo: takes calues from the game and saves them in specific hive
-  final Widget? save;
-  // todo: takes values from the game and sends them to server
+
   final Widget? webrequest;
-  // todo: feedback for user
   final Functionality gameMode;
 
   final String? subText;
 
-  const Gameflow({this.description, this.settings, this.countdown, this.game, this.save, this.webrequest, this.subText, required this.gameMode});
+  const Gameflow({this.webrequest, this.subText, required this.gameMode});
   @override
   _GameFlowState createState() => _GameFlowState();
 }
