@@ -3,11 +3,24 @@ import 'package:flutter/material.dart';
 enum Functionality{
   underConstruction,
   basicMenu,
+  colorMenu,
+
   crossingDots,
   racingLights,
   followNine,
   fallingDots,
-  hiveTest
+
+  colorReaction,
+  colorguess, 
+  colorSprint,
+  colorMania,
+  trafficLight,
+  hiddenColor,
+  speedMemory,
+  followColor,
+  colorCombination,
+  colorRoulette,
+  
 }
 
 class ReactionProMenuDefinitions {
@@ -33,7 +46,7 @@ class ReactionProMenuDefinitions {
     {
       'icon': Icons.palette,
       'title': 'COLOR',
-      'widgetBehind': Functionality.underConstruction
+      'widgetBehind': Functionality.colorMenu
     },
     {
       'icon': Icons.star,
@@ -79,10 +92,49 @@ class ReactionProMenuDefinitions {
       'title': 'Follow Nine',
       'widgetBehind': Functionality.followNine
     },
+  ];
+
+
+  static const List<Map<String, dynamic>> reactionProColorMenuEntries = [
     {
-      'icon': Icons.abc,
-      'title': 'Hive Test', // Todo: remove before production
-      'widgetBehind': Functionality.hiveTest
+      'title': 'Farbreaktion',
+      'widgetBehind': Functionality.colorReaction
+    },
+    {
+      'title': 'Farbtipp',
+      'widgetBehind': Functionality.colorguess
+    },
+    {
+      'title': 'Farbsprint',
+      'widgetBehind': Functionality.colorSprint
+    },
+    {
+      'title': 'Farbwahn',
+      'widgetBehind': Functionality.colorMania
+    },
+    {
+      'title': 'Ampel', 
+      'widgetBehind': Functionality.trafficLight
+    },
+    {
+      'title': 'Versteckte Farbe', 
+      'widgetBehind': Functionality.hiddenColor
+    },
+    {
+      'title': 'Speed Memory', 
+      'widgetBehind': Functionality.speedMemory
+    },
+    {
+      'title': 'Follow Farbe',
+      'widgetBehind': Functionality.followColor
+    },
+    {
+      'title': 'Farbkombi',
+      'widgetBehind': Functionality.colorCombination
+    },
+    {
+      'title': 'Farbroulette', 
+      'widgetBehind': Functionality.colorRoulette
     },
   ];
 }

@@ -56,7 +56,7 @@ class ReactionProMenu extends StatelessWidget {
 
     for (var entry in configList) {
       menuEntries.add(buildMenuItem(context: context, 
-                                    icon: entry['icon'] as IconData, 
+                                    icon: entry['icon'] as IconData?, 
                                     title: entry['title'] as String, 
                                     widgetBehind: entry['widgetBehind'] as Functionality , 
                                     subtitle: entry['subtitle'] as String?));
@@ -108,7 +108,7 @@ class ReactionProMenu extends StatelessWidget {
     widgetList.add(SizedBox(height: 16),);
   }
 
-  Widget buildMenuItem({required BuildContext context, required IconData icon, required String title, required Functionality widgetBehind, String? subtitle}) {
+  Widget buildMenuItem({required BuildContext context, IconData? icon, required String title, required Functionality widgetBehind, String? subtitle}) {
     return GestureDetector(
       onTap: () => widgetChooser(context, widgetBehind),
       child: Padding(
@@ -144,7 +144,8 @@ class ReactionProMenu extends StatelessWidget {
                 ],
               ),
               SizedBox(width: 16),
-              Icon(icon, color: ReactionProConstants.commandColor, size: 24),
+              if(icon != null)
+                Icon(icon, color: ReactionProConstants.commandColor, size: 24), 
             ],
           ),
         ),
@@ -161,6 +162,8 @@ void widgetChooser(BuildContext context, Functionality enumVal) {
     case Functionality.basicMenu:
       Navigator.push(context, MaterialPageRoute(builder: (context) => ReactionProMenu(configList: ReactionProMenuDefinitions.reactionProBasicMenuEntries)));
       break;
+    case Functionality.colorMenu:
+      Navigator.push(context, MaterialPageRoute(builder: (context) => ReactionProMenu(configList: ReactionProMenuDefinitions.reactionProColorMenuEntries)));
     default:
       Navigator.push(context, MaterialPageRoute(builder: (context) => Gameflow(gameMode: enumVal)),);
       break;      

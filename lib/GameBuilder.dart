@@ -3,6 +3,8 @@ import 'package:reaction_pro_prototype/Widgets/FallingDots.dart';
 import 'package:reaction_pro_prototype/Widgets/FollowNine.dart';
 import 'package:reaction_pro_prototype/Widgets/RacingLight.dart';
 import 'package:reaction_pro_prototype/Widgets/crossingcircles.dart';
+
+import 'Widgets/ColorReaction.dart';
 import 'package:reaction_pro_prototype/Widgets/underConstruction.dart';
 import 'package:reaction_pro_prototype/reaction_pro_menu_definitions.dart';
 import 'package:flutter/material.dart';
@@ -21,6 +23,9 @@ class Gamebuilder {
         return FollowNineScreen(configData: configData, callbackWhenDone: callbackWhenDone);
       case Functionality.racingLights:
         return RacingLightScreen(configData: configData, callbackWhenDone: callbackWhenDone);
+
+      case Functionality.colorReaction:
+        return ColorReaction(configData: configData, callbackWhenDone: callbackWhenDone);
       
 
     default:
@@ -39,6 +44,9 @@ class Gamebuilder {
         return "FollowNineScreen";
       case Functionality.racingLights:
         return "RacingLightScreen";
+
+      case Functionality.colorReaction:
+        return "Farbreaktion";
       
 
     default:
@@ -65,6 +73,10 @@ class Gamebuilder {
       return {
         "runs": SettingRange(min: 1, max: 5, defaultValue: 1),
       };
+      case Functionality.colorReaction:
+      return{
+        "runs": SettingRange(min: 1, max: 5, defaultValue: 1),
+      };
 
       default:
         return {};
@@ -82,6 +94,8 @@ class Gamebuilder {
       case Functionality.racingLights:
       return "The racing light will lit, one point after the other. When it turns off again, press the button as fast as possible.";
 
+      case Functionality.colorReaction:
+        return "The screen is changing color randomly. Tap as fast as possible, when the shown color is on the big circle";
       default:
         return "You got the default text";
     }
