@@ -78,7 +78,7 @@ class _ColorReactionState extends State<ColorReaction> {
   /// Plant einen Farbwechsel in X ms (500..3000)
   void _scheduleNextColorChange() {
     // Zufälliges Intervall
-    final ms = 500 + _random.nextInt(2500); // 500..3000
+    final ms = 500 + _random.nextInt(1500); // 500..3000
     _colorTimer = Timer(Duration(milliseconds: ms), _changeBottomColor);
   }
 

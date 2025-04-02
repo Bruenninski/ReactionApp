@@ -1,4 +1,5 @@
 import 'package:reaction_pro_prototype/SettingsRange.dart';
+import 'package:reaction_pro_prototype/Widgets/ColorGuess.dart';
 import 'package:reaction_pro_prototype/Widgets/FallingDots.dart';
 import 'package:reaction_pro_prototype/Widgets/FollowNine.dart';
 import 'package:reaction_pro_prototype/Widgets/RacingLight.dart';
@@ -26,6 +27,8 @@ class Gamebuilder {
 
       case Functionality.colorReaction:
         return ColorReaction(configData: configData, callbackWhenDone: callbackWhenDone);
+      case Functionality.colorguess:
+        return ColorGuess(configData: configData, callbackWhenDone: callbackWhenDone);
       
 
     default:
@@ -47,6 +50,8 @@ class Gamebuilder {
 
       case Functionality.colorReaction:
         return "Farbreaktion";
+      case Functionality.colorguess:
+        return "Farbtipp";
       
 
     default:
@@ -77,6 +82,10 @@ class Gamebuilder {
       return{
         "runs": SettingRange(min: 1, max: 5, defaultValue: 1),
       };
+      case Functionality.colorguess:
+      return{
+        "runs": SettingRange(min: 1, max: 5, defaultValue: 1),
+      };
 
       default:
         return {};
@@ -96,6 +105,8 @@ class Gamebuilder {
 
       case Functionality.colorReaction:
         return "The screen is changing color randomly. Tap as fast as possible, when the shown color is on the big circle";
+      case Functionality.colorguess:
+      return "An amount of different colored circles appear. Find the right one.";
       default:
         return "You got the default text";
     }
