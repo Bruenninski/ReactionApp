@@ -4,6 +4,8 @@ import 'package:reaction_pro_prototype/Widgets/FallingDots.dart';
 import 'package:reaction_pro_prototype/Widgets/FollowNine.dart';
 import 'package:reaction_pro_prototype/Widgets/RacingLight.dart';
 import 'package:reaction_pro_prototype/Widgets/crossingcircles.dart';
+import 'Widgets/ColorTrafficLight.dart';
+import 'Widgets/ColorSprint.dart';
 
 import 'Widgets/ColorReaction.dart';
 import 'package:reaction_pro_prototype/Widgets/underConstruction.dart';
@@ -29,7 +31,10 @@ class Gamebuilder {
         return ColorReaction(configData: configData, callbackWhenDone: callbackWhenDone);
       case Functionality.colorguess:
         return ColorGuess(configData: configData, callbackWhenDone: callbackWhenDone);
-      
+      case Functionality.trafficLight:
+        return TrafficLightGame(configData: configData, callbackWhenDone: callbackWhenDone);
+      case Functionality.colorSprint:
+        return ColorSprintGame(configData: configData, callbackWhenDone: callbackWhenDone);
 
     default:
     return Underconstruction();
@@ -52,6 +57,10 @@ class Gamebuilder {
         return "Farbreaktion";
       case Functionality.colorguess:
         return "Farbtipp";
+      case Functionality.colorSprint:
+        return "Farbsprint";
+      case Functionality.trafficLight:
+        return "Ampel";
       
 
     default:
@@ -86,7 +95,15 @@ class Gamebuilder {
       return{
         "runs": SettingRange(min: 1, max: 5, defaultValue: 1),
       };
-
+      case Functionality.trafficLight:
+      return{
+        "runs": SettingRange(min: 1, max: 5, defaultValue: 1),
+      };
+      case Functionality.colorSprint:
+      return {
+        "gametime": SettingRange(min: 15, max: 60, defaultValue: 30),
+        "colorcount": SettingRange(min: 1, max: 4, defaultValue: 2),
+      };
       default:
         return {};
     }
@@ -106,7 +123,9 @@ class Gamebuilder {
       case Functionality.colorReaction:
         return "The screen is changing color randomly. Tap as fast as possible, when the shown color is on the big circle";
       case Functionality.colorguess:
-      return "An amount of different colored circles appear. Find the right one.";
+        return "An amount of different colored circles appear. Find the right one.";
+      case Functionality.colorSprint:
+        return "tap circles of the shown colors as often as possible.";
       default:
         return "You got the default text";
     }
