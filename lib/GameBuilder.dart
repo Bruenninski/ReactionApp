@@ -6,6 +6,7 @@ import 'package:reaction_pro_prototype/Widgets/RacingLight.dart';
 import 'package:reaction_pro_prototype/Widgets/crossingcircles.dart';
 import 'Widgets/ColorTrafficLight.dart';
 import 'Widgets/ColorSprint.dart';
+import 'Widgets/SpeedMemory.dart';
 
 import 'Widgets/ColorReaction.dart';
 import 'package:reaction_pro_prototype/Widgets/underConstruction.dart';
@@ -35,6 +36,8 @@ class Gamebuilder {
         return TrafficLightGame(configData: configData, callbackWhenDone: callbackWhenDone);
       case Functionality.colorSprint:
         return ColorSprintGame(configData: configData, callbackWhenDone: callbackWhenDone);
+      case Functionality.speedMemory:
+        return ColorMemoryGame(configData: configData, callbackWhenDone: callbackWhenDone);
 
     default:
     return Underconstruction();
@@ -61,6 +64,8 @@ class Gamebuilder {
         return "Farbsprint";
       case Functionality.trafficLight:
         return "Ampel";
+      case Functionality.speedMemory:
+      return "Color Memory";
       
 
     default:
@@ -104,6 +109,10 @@ class Gamebuilder {
         "gametime": SettingRange(min: 15, max: 60, defaultValue: 30),
         "colorcount": SettingRange(min: 1, max: 4, defaultValue: 2),
       };
+      case Functionality.speedMemory:
+      return{
+        "gametime": SettingRange(min: 15, max: 60, defaultValue: 30),
+      };
       default:
         return {};
     }
@@ -126,6 +135,8 @@ class Gamebuilder {
         return "An amount of different colored circles appear. Find the right one.";
       case Functionality.colorSprint:
         return "tap circles of the shown colors as often as possible.";
+      case Functionality.speedMemory:
+        return "find the pairs";
       default:
         return "You got the default text";
     }
