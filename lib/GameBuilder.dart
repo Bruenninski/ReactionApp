@@ -7,6 +7,7 @@ import 'package:reaction_pro_prototype/Widgets/crossingcircles.dart';
 import 'Widgets/ColorTrafficLight.dart';
 import 'Widgets/ColorSprint.dart';
 import 'Widgets/SpeedMemory.dart';
+import 'Widgets/HiddenColor.dart';
 
 import 'Widgets/ColorReaction.dart';
 import 'package:reaction_pro_prototype/Widgets/underConstruction.dart';
@@ -38,6 +39,8 @@ class Gamebuilder {
         return ColorSprintGame(configData: configData, callbackWhenDone: callbackWhenDone);
       case Functionality.speedMemory:
         return ColorMemoryGame(configData: configData, callbackWhenDone: callbackWhenDone);
+      case Functionality.hiddenColor:
+      return HiddenColor(configData: configData, callbackWhenDone: callbackWhenDone);
 
     default:
     return Underconstruction();
@@ -65,8 +68,9 @@ class Gamebuilder {
       case Functionality.trafficLight:
         return "Ampel";
       case Functionality.speedMemory:
-      return "Color Memory";
-      
+        return "Color Memory";
+      case Functionality.hiddenColor:
+        return "hidden Color";
 
     default:
     return "Underconstruction";
@@ -114,6 +118,11 @@ class Gamebuilder {
       return{
         "gametime": SettingRange(min: 15, max: 60, defaultValue: 30),
       };
+      case Functionality.hiddenColor:
+      return {
+        "average color changes": SettingRange(min: 5, max: 20, defaultValue: 10),
+        "variance of changes": SettingRange(min: 1, max: 5, defaultValue: 3),
+      };
       default:
         return {};
     }
@@ -140,6 +149,8 @@ class Gamebuilder {
         return "tap circles of the shown colors as often as possible.";
       case Functionality.speedMemory:
         return "find the pairs";
+      case Functionality.hiddenColor:
+        return "The big circle will change its colors. Remember the first one.";
       default:
         return "You got the default text";
     }
