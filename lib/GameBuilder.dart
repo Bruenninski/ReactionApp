@@ -92,6 +92,7 @@ class Gamebuilder {
       return {
         "runs": SettingRange(min: 1, max: 5, defaultValue: 1),
       };
+
       case Functionality.colorReaction:
       return{
         "runs": SettingRange(min: 1, max: 5, defaultValue: 1),
@@ -133,6 +134,8 @@ class Gamebuilder {
         return "The screen is changing color randomly. Tap as fast as possible, when the shown color is on the big circle";
       case Functionality.colorguess:
         return "An amount of different colored circles appear. Find the right one.";
+      case Functionality.trafficLight:
+        return "The light changes between red, yellow and green. Tap when green on the green light";
       case Functionality.colorSprint:
         return "tap circles of the shown colors as often as possible.";
       case Functionality.speedMemory:

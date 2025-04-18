@@ -11,7 +11,7 @@ class ColorMemoryGame extends Abstractgameclass {
 }
 
 class _ColorMemoryScatterState extends State<ColorMemoryGame> {
-  static const int _totalTime = 60;         // Gesamtspielzeit
+  static int _totalTime = 60;         // Gesamtspielzeit
   static const int _initialShowTime = 1;    // Sekunden Preview
   static const int _pairCount = 8;          // Macht 16 Tiles
 
@@ -37,6 +37,7 @@ class _ColorMemoryScatterState extends State<ColorMemoryGame> {
   @override
   void initState() {
     super.initState();
+    _totalTime =  widget.configData["gametime"] as int;
     _startNewGame();
   }
 
@@ -209,12 +210,7 @@ class _ColorMemoryScatterState extends State<ColorMemoryGame> {
               ),
           ],
         ),
-        /*
-        floatingActionButton: FloatingActionButton(
-          backgroundColor: Colors.orange,
-          child: const Icon(Icons.refresh),
-          onPressed: _startNewGame,
-        ),*/
+
       );
     });
   }
